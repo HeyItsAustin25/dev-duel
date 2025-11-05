@@ -1,0 +1,79 @@
+<div class="duel-page container mx-auto text-center mt-10">
+  <h1 class="text-3xl font-bold mb-6">GitHub Dev Duel</h1>
+
+  <form (ngSubmit)="onSubmit()" class="mb-8 flex justify-center gap-2">
+    <input
+      type="text"
+      [(ngModel)]="username1"
+      name="username1"
+      placeholder="Enter first username"
+      class="border p-2 rounded w-56"
+    />
+    <input
+      type="text"
+      [(ngModel)]="username2"
+      name="username2"
+      placeholder="Enter second username"
+      class="border p-2 rounded w-56"
+    />
+    <button
+      type="submit"
+      class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+    >
+      Duel!
+    </button>
+  </form>
+
+  <div *ngIf="loading" class="text-gray-600 mt-4">Loading...</div>
+  <div *ngIf="errorMessage" class="text-red-500 mt-4">{{ errorMessage }}</div>
+
+  <div
+    *ngIf="userProfiles.length === 2"
+    class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8"
+  >
+    <div
+      *ngFor="let user of userProfiles"
+      class="profile-card border rounded p-6 shadow-lg bg-white"
+      [ngClass]="{ 'ring-4 ring-yellow-400': isWinner(user) }"
+    >
+      <div class="flex flex-col items-center">
+        <img
+          [src]="user['avatar_url']"
+          alt="Avatar"
+          class="w-24 h-24 rounded-full mb-3 border"
+        />
+        <h2 class="text-xl font-semibold">{{ user.name }}</h2>
+        <p class="text-gray-500 text-sm mb-2">{{ user.location }}</p>
+        <p class="text-xs italic text-gray-600 mb-4">{{ user.bio }}</p>
+
+        <div class="stats text-left text-sm grid grid-cols-2 gap-2">
+          <p><strong>Repos:</strong> {{ user['public-repos'] }}</p>
+          <p><strong>Stars:</strong> {{ user['total-stars'] }}</p>
+          <p><strong>Followers:</strong> {{ user.followers }}</p>
+          <p><strong>Following:</strong> {{ user.following }}</p>
+          <p><strong>Language:</strong> {{ user['favorite-language'] }}</p>
+        </div>
+
+        <div class="titles mt-3">
+          <h3 class="font-bold mb-1">Titles:</h3>
+          <div class="flex flex-wrap justify-center gap-2">
+            <span
+              *ngFor="let title of user.titles"
+              class="bg-yellow-200 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold"
+            >
+              {{ title }}
+            </span>
+          </div>
+        </div>
+
+        <div *ngIf="isWinner(user)" class="mt-4 text-green-600 font-bold text-lg">
+          🏆 Winner!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && userProfiles.length === 2 && !winner" class="mt-6 text-gray-600">
+    It's a tie!
+  </div>
+</div>
